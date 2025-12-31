@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GradeBook.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Studyplanner</a> &gt; <a href="index.source.html" class="el_package">default</a> &gt; <span class="el_source">GradeBook.java</span></div><h1>GradeBook.java</h1><pre class="source lang-java linenums">
+import java.util.*;
+
+<span class="fc" id="L4">public class GradeBook {</span>
+
+    private static class Record {
+
+        String courseId;
+        double score;
+        double weight;
+
+<span class="fc" id="L12">        Record(String c, double s, double w) {</span>
+<span class="fc" id="L13">            courseId = c;</span>
+<span class="fc" id="L14">            score = s;</span>
+<span class="fc" id="L15">            weight = w;</span>
+<span class="fc" id="L16">        }</span>
+    }
+<span class="fc" id="L18">    private final List&lt;Record&gt; records = new ArrayList&lt;&gt;();</span>
+
+    // Public getter for tests to check the side effect of recordGrade() i add this because i need it in testing
+    public int getRecordCount() {
+<span class="fc" id="L22">        return records.size();</span>
+    }
+
+    // (21) record grade component
+    public void recordGrade(String courseId, double score, double weight) {
+<span class="fc bfc" id="L27" title="All 4 branches covered.">        if (courseId == null || courseId.isEmpty()) {</span>
+<span class="fc" id="L28">            throw new IllegalArgumentException(&quot;courseId required&quot;);</span>
+        }
+<span class="fc bfc" id="L30" title="All 4 branches covered.">        if (score &lt; 0 || score &gt; 100) {</span>
+<span class="fc" id="L31">            throw new IllegalArgumentException(&quot;score 0..100&quot;);</span>
+        }
+<span class="fc bfc" id="L33" title="All 4 branches covered.">        if (weight &lt;= 0 || weight &gt; 1) {</span>
+<span class="fc" id="L34">            throw new IllegalArgumentException(&quot;weight (0,1]&quot;);</span>
+        }
+<span class="fc" id="L36">        records.add(new Record(courseId, score, weight));</span>
+<span class="fc" id="L37">    }</span>
+
+    // (22) course weighted average
+    public double courseAverage(String courseId) {
+
+<span class="fc bfc" id="L42" title="All 4 branches covered.">        if (courseId == null || courseId.trim().isEmpty()) {</span>
+<span class="fc" id="L43">            throw new IllegalArgumentException(&quot;Course ID cannot be null or empty&quot;);</span>
+        }
+
+<span class="fc" id="L46">        double sum = 0, w = 0;</span>
+
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        for (Record r : records) {</span>
+<span class="fc bfc" id="L49" title="All 2 branches covered.">            if (courseId.equalsIgnoreCase(r.courseId)) {</span>
+<span class="fc" id="L50">                sum += r.score * r.weight;</span>
+<span class="fc" id="L51">                w += r.weight;</span>
+            }
+<span class="fc" id="L53">        }</span>
+
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        return (w == 0) ? 0.0 : (sum / w);</span>
+    }
+
+    // (23) needed score on remaining weight to reach target avg
+    public double neededScoreToReach(String courseId, double targetAvg, double remainingWeight) {
+
+<span class="fc bfc" id="L61" title="All 4 branches covered.">        if (remainingWeight &lt;= 0 || remainingWeight &gt; 1) {</span>
+<span class="fc" id="L62">            return Double.NaN;</span>
+        }
+
+<span class="fc" id="L65">        double cur = 0, used = 0;</span>
+
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        for (Record r : records) {</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">            if (courseId.equalsIgnoreCase(r.courseId)) {</span>
+<span class="fc" id="L69">                cur += r.score * r.weight;</span>
+<span class="fc" id="L70">                used += r.weight;</span>
+            }
+<span class="fc" id="L72">        }</span>
+
+        // total weight cannot exceed 1
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        if (used + remainingWeight &gt; 1.0) {</span>
+<span class="fc" id="L76">            return Double.NaN;</span>
+        }
+
+<span class="fc" id="L79">        double need = (targetAvg * (used + remainingWeight) - cur) / remainingWeight;</span>
+
+<span class="fc bfc" id="L81" title="All 2 branches covered.">        if (need &lt; 0) {</span>
+<span class="fc" id="L82">            return 0.0;</span>
+        }
+<span class="fc bfc" id="L84" title="All 2 branches covered.">        if (need &gt; 100) {</span>
+<span class="fc" id="L85">            return Double.NaN;</span>
+        }
+
+<span class="fc" id="L88">        return need;</span>
+    }
+
+    // (24) overall GPA on 4.0 scale
+    public double overallGPA(List&lt;Course&gt; courses) {
+
+<span class="fc" id="L94">        double pts = 0;</span>
+<span class="fc" id="L95">        int cr = 0;</span>
+
+<span class="fc bfc" id="L97" title="All 4 branches covered.">        if (courses == null || courses.isEmpty()) {</span>
+<span class="fc" id="L98">            return 0.0;</span>
+        }
+
+<span class="fc bfc" id="L101" title="All 2 branches covered.">        for (Course c : courses) {</span>
+<span class="fc bfc" id="L102" title="All 4 branches covered.">            if (c.getId() == null || c.getId().trim().isEmpty()) {</span>
+<span class="fc" id="L103">                continue;</span>
+            }
+<span class="fc" id="L105">            double avg = courseAverage(c.getId());</span>
+<span class="fc bfc" id="L106" title="All 6 branches covered.">            double gp = (avg &gt;= 90) ? 4.0 : (avg &gt;= 85) ? 3.7 : (avg &gt;= 80) ? 3.3</span>
+<span class="fc bfc" id="L107" title="All 4 branches covered.">                    : (avg &gt;= 75) ? 3.0 : (avg &gt;= 70) ? 2.7</span>
+<span class="fc bfc" id="L108" title="All 4 branches covered.">                                    : (avg &gt;= 65) ? 2.3 : (avg &gt;= 60) ? 2.0 : 0.0;</span>
+
+<span class="fc" id="L110">            pts += gp * c.getCredits();</span>
+<span class="fc" id="L111">            cr += c.getCredits();</span>
+<span class="fc" id="L112">        }</span>
+
+<span class="fc bfc" id="L114" title="All 2 branches covered.">        return (cr == 0) ? 0.0 : (pts / cr);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

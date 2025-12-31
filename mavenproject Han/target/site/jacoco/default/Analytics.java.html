@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Analytics.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Studyplanner</a> &gt; <a href="index.source.html" class="el_package">default</a> &gt; <span class="el_source">Analytics.java</span></div><h1>Analytics.java</h1><pre class="source lang-java linenums">import java.time.*;
+
+<span class="fc" id="L3">public class Analytics {</span>
+<span class="fc" id="L4">    Scheduler scheduler=new Scheduler();</span>
+     // (27) procrastination risk in [0..1]
+    public double procrastinationRisk(Task t, LocalDate today) {
+<span class="fc bfc" id="L7" title="All 2 branches covered.">        if (t.isCompleted()) return 0.0;// for complete task no need to measure </span>
+<span class="fc" id="L8">        int rem = t.remainingHours();// for task</span>
+<span class="fc" id="L9">        long daysLeft = Math.max(0, Duration.between(today.atStartOfDay(), t.getDueDate().atStartOfDay()).toDays());// there method already calculete this</span>
+<span class="fc bfc" id="L10" title="All 2 branches covered.">        double timePressure = rem == 0 ? 0.0 : (rem / (double)Math.max(1, daysLeft));</span>
+<span class="fc" id="L11">        double priorityFactor = (6 - t.getPriority()) / 5.0; </span>
+<span class="fc" id="L12">        return Math.min(1.0, 0.6 * Math.tanh(timePressure / 3.0) + 0.4 * priorityFactor);// 60 % debend on timePressure and 40 % debend on priority</span>
+    }
+
+    // (28) focus score [0..1], higher is better
+    public double focusScore(Task t, LocalDate today) {
+<span class="fc bfc" id="L17" title="All 2 branches covered.">        if (t.isCompleted()) return 0.0;// for complete task no need to measure </span>
+<span class="fc" id="L18">        double urg = t.urgencyScore(today);</span>
+<span class="fc" id="L19">        double progress = 1.0 - (t.remainingHours() / (double)Math.max(1, t.getEstimatedHours()));</span>
+<span class="fc bfc" id="L20" title="All 2 branches covered.">        double invUrg = urg == 0 ? 1.0 : 1.0 / Math.min(1000.0, urg);</span>
+<span class="fc" id="L21">        return Math.min(1.0, 0.5 * invUrg * 10.0 + 0.5 * progress);</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

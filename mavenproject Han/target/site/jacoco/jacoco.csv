@@ -1,0 +1,9 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Studyplanner,default,GradeBook,0,292,0,62,0,51,0,37,0,6
+Studyplanner,default,Task,28,260,5,19,8,53,8,27,4,19
+Studyplanner,default,Scheduler,39,58,8,10,7,12,5,7,1,2
+Studyplanner,default,Planner,107,391,21,63,22,81,15,45,3,15
+Studyplanner,default,Course,3,40,0,0,1,8,1,4,1,4
+Studyplanner,default,Main,299,872,42,77,66,261,40,62,1,32
+Studyplanner,default,Analytics,0,104,0,8,0,13,0,7,0,3
+Studyplanner,default,GradeBook.Record,0,12,0,0,0,5,0,1,0,1

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Planner.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Studyplanner</a> &gt; <a href="index.source.html" class="el_package">default</a> &gt; <span class="el_source">Planner.java</span></div><h1>Planner.java</h1><pre class="source lang-java linenums">import java.time.*;
+import java.util.*;
+import java.util.stream.Collectors;
+
+<span class="fc" id="L5">public class Planner {</span>
+
+<span class="fc" id="L7">    private final List&lt;Task&gt; tasks = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L8">    private final List&lt;Course&gt; courses = new ArrayList&lt;&gt;();</span>
+
+    // (8) add course if unique
+    public boolean addCourse(Course c) {
+<span class="pc bpc" id="L12" title="1 of 2 branches missed.">        if (findCourseById(c.getId()) != null) {</span>
+<span class="nc" id="L13">            return false;</span>
+        }
+<span class="fc" id="L15">        courses.add(c);</span>
+<span class="fc" id="L16">        return true;</span>
+    }
+
+    // (9) add task (course optional; if provided, must exist)
+    public Task addTask(Task t) {
+<span class="pc bpc" id="L21" title="1 of 4 branches missed.">        if (!t.getCourseId().isEmpty() &amp;&amp; findCourseById(t.getCourseId()) == null) {</span>
+<span class="nc" id="L22">            throw new IllegalArgumentException(&quot;Unknown course: &quot; + t.getCourseId());</span>
+        }
+<span class="fc" id="L24">        tasks.add(t);</span>
+<span class="fc" id="L25">        return t;</span>
+    }
+
+    // (10) remove task by id
+    public boolean removeTaskById(int id) {
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        for (int i = 0; i &lt; tasks.size(); i++) {</span>
+<span class="fc bfc" id="L31" title="All 2 branches covered.">            if (tasks.get(i).getId() == id) {</span>
+<span class="fc" id="L32">                tasks.remove(i);</span>
+<span class="fc" id="L33">                return true;</span>
+            }
+        }
+<span class="fc" id="L36">        return false;</span>
+    }
+
+    // (11) find tasks by course; optionally only open
+    public List&lt;Task&gt; findTasksByCourse(String courseId, boolean onlyOpen) {
+<span class="nc" id="L41">        List&lt;Task&gt; out = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L42" title="All 2 branches missed.">        for (Task t : tasks) {</span>
+<span class="nc bnc" id="L43" title="All 6 branches missed.">            if (courseId.equalsIgnoreCase(t.getCourseId()) &amp;&amp; (!onlyOpen || !t.isCompleted())) {</span>
+<span class="nc" id="L44">                out.add(t);</span>
+            }
+<span class="nc" id="L46">        }</span>
+<span class="nc" id="L47">        out.sort(Comparator.comparing(Task::getDueDate));</span>
+<span class="nc" id="L48">        return out;</span>
+    }
+
+    // (12) tasks due within N days (inclusive), excluding completed Rania
+    public List&lt;Task&gt; tasksDueInDays(int days, LocalDate today) {
+<span class="fc" id="L53">        LocalDate limit = today.plusDays(days);</span>
+<span class="fc" id="L54">        List&lt;Task&gt; out = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        for (Task t : tasks) {</span>
+<span class="fc bfc" id="L56" title="All 4 branches covered.">            if (!t.isCompleted() &amp;&amp; !t.getDueDate().isAfter(limit)) {</span>
+<span class="fc" id="L57">                out.add(t);</span>
+            }
+<span class="fc" id="L59">        }</span>
+<span class="fc" id="L60">        out.sort(Comparator.comparing(Task::getDueDate));</span>
+<span class="fc" id="L61">        return out;</span>
+    }
+
+    // (13) distribute hours fairly across days
+    public int[] distributeStudyHours(String courseId, int totalHours, int days) {
+        
+<span class="fc bfc" id="L67" title="All 4 branches covered.">        if (days &lt;= 0 || totalHours &lt; 0) {</span>
+<span class="fc" id="L68">            throw new IllegalArgumentException();</span>
+        }
+<span class="fc bfc" id="L70" title="All 6 branches covered.">        if (courseId != null &amp;&amp; !courseId.isEmpty() &amp;&amp; findCourseById(courseId) == null) {</span>
+<span class="fc" id="L71">            throw new IllegalArgumentException(&quot;Unknown course&quot;);</span>
+        }
+<span class="fc" id="L73">        int base = totalHours / days, rem = totalHours % days;</span>
+<span class="fc" id="L74">        int[] plan = new int[days];</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        for (int i = 0; i &lt; days; i++) {</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">            plan[i] = base + (i &lt; rem ? 1 : 0);</span>
+        }
+<span class="fc" id="L78">        return plan;</span>
+    }
+
+    // (14) detect same-day overloads (&gt; max hours
+    public List&lt;LocalDate&gt; detectConflicts(LocalDate today, int maxHoursPerDay) {
+<span class="fc" id="L83">        Set&lt;LocalDate&gt; dates = new HashSet&lt;&gt;();</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">        for (Task t : tasks) {</span>
+<span class="fc bfc" id="L85" title="All 4 branches covered.">            if (!t.isCompleted() &amp;&amp; !t.getDueDate().isBefore(today)) {</span>
+<span class="fc" id="L86">                dates.add(t.getDueDate());</span>
+            }
+<span class="fc" id="L88">        }</span>
+
+<span class="fc" id="L90">        List&lt;LocalDate&gt; conflicts = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L91">        List&lt;LocalDate&gt; sorted = new ArrayList&lt;&gt;(dates);</span>
+<span class="fc" id="L92">        Collections.sort(sorted);</span>
+
+<span class="fc bfc" id="L94" title="All 2 branches covered.">        for (LocalDate d : sorted) {</span>
+<span class="fc" id="L95">            int sum = 0;</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">            for (Task t : tasks) {</span>
+<span class="fc bfc" id="L97" title="All 4 branches covered.">                if (!t.isCompleted() &amp;&amp; d.equals(t.getDueDate())) {</span>
+<span class="fc" id="L98">                    sum += t.remainingHours();</span>
+                }
+<span class="fc" id="L100">            }</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">            if (sum &gt; maxHoursPerDay) {</span>
+<span class="fc" id="L102">                conflicts.add(d);</span>
+            }
+<span class="fc" id="L104">        }</span>
+<span class="fc" id="L105">        return conflicts;</span>
+    }
+
+    // (15) suggest allocation for a single date: [taskId, hours]
+    public List&lt;int[]&gt; suggestDailyPlan(LocalDate date, int maxHours) {
+<span class="fc bfc" id="L110" title="All 2 branches covered.">        if (maxHours &lt;= 0) {</span>
+<span class="fc" id="L111">            return Collections.emptyList();</span>
+        }
+<span class="fc" id="L113">        List&lt;Task&gt; pool = sortTasksByUrgency(date);</span>
+<span class="fc" id="L114">        List&lt;int[]&gt; allocation = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L115">        int remaining = maxHours;</span>
+<span class="fc bfc" id="L116" title="All 2 branches covered.">        for (Task t : pool) {</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">           if (remaining &lt;= 0) break;</span>
+
+<span class="fc" id="L119">            int need = t.remainingHours();</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">            if (need &lt;= 0) continue;</span>
+
+<span class="fc" id="L122">            int give = Math.min(need, Math.max(1, maxHours / 3));// take maxHours then divide be 3 for every task</span>
+<span class="fc" id="L123">            give = Math.min(give, remaining);</span>
+<span class="fc" id="L124">            allocation.add(new int[]{t.getId(), give});</span>
+<span class="fc" id="L125">            remaining -= give;// substract give hours from maxHours</span>
+<span class="fc" id="L126">        }</span>
+<span class="fc" id="L127">        return allocation;</span>
+    }
+
+    // (16) sort open tasks by urgency
+    public List&lt;Task&gt; sortTasksByUrgency(LocalDate ref) {
+<span class="fc" id="L132">        return tasks.stream()</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">                .filter(t -&gt; !t.isCompleted())</span>
+<span class="fc" id="L134">                .sorted(Comparator.comparingDouble(t -&gt; t.urgencyScore(ref)))</span>
+<span class="fc" id="L135">                .collect(Collectors.toList());</span>
+    }
+
+    // (17) open tasks
+    public List&lt;Task&gt; getOpenTasks() {
+<span class="nc" id="L140">        List&lt;Task&gt; out = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L141" title="All 2 branches missed.">        for (Task t : tasks) {</span>
+<span class="nc bnc" id="L142" title="All 2 branches missed.">            if (!t.isCompleted()) {</span>
+<span class="nc" id="L143">                out.add(t);</span>
+            }
+<span class="nc" id="L145">        }</span>
+<span class="nc" id="L146">        return out;</span>
+    }
+
+    // (18) total remaining hours on a specific date
+    public int totalRemainingHoursOn(LocalDate date) {
+<span class="nc" id="L151">        int sum = 0;</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">        for (Task t : tasks) {</span>
+<span class="nc bnc" id="L153" title="All 4 branches missed.">            if (!t.isCompleted() &amp;&amp; date.equals(t.getDueDate())) {// sum total Remaining Hours task with same date that send to method </span>
+<span class="nc" id="L154">                sum += t.remainingHours();</span>
+            }
+<span class="nc" id="L156">        }</span>
+<span class="nc" id="L157">        return sum;</span>
+    }
+
+    // (19) find task by id (linear)
+    public Task findTaskById(int id) {
+<span class="fc bfc" id="L162" title="All 2 branches covered.">        for (Task t : tasks) {</span>
+<span class="fc bfc" id="L163" title="All 2 branches covered.">            if (t.getId() == id) {</span>
+<span class="fc" id="L164">                return t;</span>
+            }
+<span class="fc" id="L166">        }</span>
+<span class="fc" id="L167">        return null;</span>
+    }
+
+    // (20) find course by id (linear)
+    public Course findCourseById(String id) {
+<span class="pc bpc" id="L172" title="1 of 2 branches missed.">        if (id == null) {</span>
+<span class="nc" id="L173">            return null;</span>
+        }
+<span class="fc bfc" id="L175" title="All 2 branches covered.">        for (Course c : courses) {</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">            if (id.equalsIgnoreCase(c.getId())) {</span>
+<span class="fc" id="L177">                return c;</span>
+            }
+<span class="fc" id="L179">        }</span>
+<span class="fc" id="L180">        return null;</span>
+    }
+
+    public List&lt;Task&gt; allTasks() {
+<span class="fc" id="L184">        return new ArrayList&lt;&gt;(tasks);</span>
+    }
+
+    public List&lt;Course&gt; allCourses() {
+<span class="fc" id="L188">        return new ArrayList&lt;&gt;(courses);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

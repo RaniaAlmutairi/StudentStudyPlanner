@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Studyplanner</a> &gt; <a href="index.source.html" class="el_package">default</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">
+import java.time.*;
+import java.util.*;
+
+<span class="nc" id="L5">public class Main {</span>
+
+
+<span class="fc" id="L8">    private static Scanner sc = new Scanner(System.in);// for fake input</span>
+<span class="fc" id="L9">    private static final Planner planner = new Planner();</span>
+<span class="fc" id="L10">    private static final GradeBook grades = new GradeBook();</span>
+<span class="fc" id="L11">    private static final Scheduler scheduler = new Scheduler();</span>
+<span class="fc" id="L12">    private static final Analytics analytics = new Analytics();</span>
+
+   
+
+    public static void main(String[] args) {
+        
+
+        while (true) {
+<span class="fc" id="L20">            System.out.println(&quot;\n=== Student Study Planner ===&quot;);</span>
+<span class="fc" id="L21">            System.out.println(&quot;1) Add Course&quot;);</span>
+<span class="fc" id="L22">            System.out.println(&quot;2) List Courses&quot;);</span>
+<span class="fc" id="L23">            System.out.println(&quot;3) Add Task&quot;);</span>
+<span class="fc" id="L24">            System.out.println(&quot;4) List All Tasks&quot;);</span>
+<span class="fc" id="L25">            System.out.println(&quot;5) Log Task Progress&quot;);</span>
+<span class="fc" id="L26">            System.out.println(&quot;6) Mark Task Completed&quot;);</span>
+<span class="fc" id="L27">            System.out.println(&quot;7) Postpone Task&quot;);</span>
+<span class="fc" id="L28">            System.out.println(&quot;8) Tasks Due Within N Days&quot;);</span>
+<span class="fc" id="L29">            System.out.println(&quot;9) Detect Workload Conflicts&quot;);</span>
+<span class="fc" id="L30">            System.out.println(&quot;10) Suggest Today Plan&quot;);</span>
+<span class="fc" id="L31">            System.out.println(&quot;11) Record Grade Component&quot;);</span>
+<span class="fc" id="L32">            System.out.println(&quot;12) Show Course Average&quot;);</span>
+<span class="fc" id="L33">            System.out.println(&quot;13) GPA &amp; Needed Score&quot;);</span>
+<span class="fc" id="L34">            System.out.println(&quot;14) Remove Task&quot;);</span>
+<span class="fc" id="L35">            System.out.println(&quot;15) Show Task Urgency Score&quot;);</span>
+<span class="fc" id="L36">            System.out.println(&quot;16) Distribute Study Hours&quot;);</span>
+<span class="fc" id="L37">            System.out.println(&quot;17) Show Task Procrastination Risk&quot;);</span>
+<span class="fc" id="L38">            System.out.println(&quot;18) Show Task Focus Score&quot;);</span>
+<span class="fc" id="L39">            System.out.println(&quot;19) Find Free Study Slots&quot;);</span>
+
+<span class="fc" id="L41">            System.out.println(&quot;20) Exit&quot;);</span>
+
+
+<span class="fc" id="L44">            System.out.print(&quot;Enter choice: &quot;);</span>
+<span class="fc" id="L45">            int ch = readInt();</span>
+
+<span class="fc bfc" id="L47" title="All 21 branches covered.">            switch (ch) {</span>
+                case 1:
+<span class="fc" id="L49">                    addCourse();</span>
+<span class="fc" id="L50">                    break;</span>
+                case 2:
+<span class="fc" id="L52">                    listCourses();</span>
+<span class="fc" id="L53">                    break;</span>
+                case 3:
+<span class="fc" id="L55">                    addTask();</span>
+<span class="fc" id="L56">                    break;</span>
+                case 4:
+<span class="fc" id="L58">                    listTasks();</span>
+<span class="fc" id="L59">                    break;</span>
+                case 5:
+<span class="fc" id="L61">                    logProgress();</span>
+<span class="fc" id="L62">                    break;</span>
+                case 6:
+<span class="fc" id="L64">                    markCompleted();</span>
+<span class="fc" id="L65">                    break;</span>
+                case 7:
+<span class="fc" id="L67">                    postponeTask();</span>
+<span class="fc" id="L68">                    break;</span>
+                case 8:
+<span class="fc" id="L70">                    tasksDueSoon();</span>
+<span class="fc" id="L71">                    break;</span>
+                case 9:
+<span class="fc" id="L73">                    detectConflicts();</span>
+<span class="fc" id="L74">                    break;</span>
+                case 10:
+<span class="fc" id="L76">                    suggestTodayPlan();</span>
+<span class="fc" id="L77">                    break;</span>
+                case 11:
+<span class="fc" id="L79">                    recordGrade();</span>
+<span class="fc" id="L80">                    break;</span>
+                case 12:
+<span class="fc" id="L82">                    showCourseAverage();</span>
+<span class="fc" id="L83">                    break;</span>
+                case 13:
+<span class="fc" id="L85">                    showGpaAndNeeded();</span>
+<span class="fc" id="L86">                    break;</span>
+                case 14:
+<span class="fc" id="L88">                    removeTask();</span>
+<span class="fc" id="L89">                    break;</span>
+                case 15:
+<span class="fc" id="L91">                    showUrgencyScore();</span>
+<span class="fc" id="L92">                    break;</span>
+                case 16:
+<span class="fc" id="L94">                    distributeStudyHours();</span>
+<span class="fc" id="L95">                    break;</span>
+              case 17:
+<span class="fc" id="L97">                    showProcrastinationRisk();</span>
+<span class="fc" id="L98">                    break;</span>
+                case 18:
+<span class="fc" id="L100">                    showFocusScore();</span>
+<span class="fc" id="L101">                    break;</span>
+                case 19:
+<span class="fc" id="L103">                    findFreeStudySlots();</span>
+<span class="fc" id="L104">                    break;</span>
+
+                case 20:
+<span class="fc" id="L107">                    System.out.println(&quot;Goodbye 👋&quot;);</span>
+<span class="fc" id="L108">                    return;</span>
+
+                default:
+<span class="fc" id="L111">                    System.out.println(&quot;Invalid choice.&quot;);</span>
+            }
+
+<span class="fc" id="L114">        }</span>
+    }
+
+    // ---------- Menu handlers ----------
+    private static void addCourse() {
+<span class="fc" id="L119">        System.out.print(&quot;Course ID (e.g., CPCS498): &quot;);</span>
+<span class="fc" id="L120">        String id = readNonEmptyLine();</span>
+<span class="fc" id="L121">        System.out.print(&quot;Course name: &quot;);</span>
+<span class="fc" id="L122">        String name = readNonEmptyLine();</span>
+<span class="fc" id="L123">        System.out.print(&quot;Credits (&gt;=1): &quot;);</span>
+<span class="fc" id="L124">        int credits = readIntMin(1);</span>
+<span class="fc" id="L125">        boolean ok = planner.addCourse(new Course(id, name, credits));</span>
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">        System.out.println(ok ? &quot;✅ Added.&quot; : &quot;⚠️ Course already exists.&quot;);</span>
+<span class="fc" id="L127">    }</span>
+
+    private static void listCourses() {
+<span class="fc" id="L130">        List&lt;Course&gt; cs = planner.allCourses();</span>
+<span class="pc bpc" id="L131" title="1 of 2 branches missed.">        if (cs.isEmpty()) {</span>
+<span class="nc" id="L132">            System.out.println(&quot;No courses yet.&quot;);</span>
+<span class="nc" id="L133">            return;</span>
+        }
+<span class="fc bfc" id="L135" title="All 2 branches covered.">        for (Course c : cs) {</span>
+<span class="fc" id="L136">            System.out.println(&quot;- &quot; + c);</span>
+<span class="fc" id="L137">        }</span>
+<span class="fc" id="L138">    }</span>
+
+    private static void addTask() {//RANIA's NOTE HERE
+<span class="fc" id="L141">        System.out.print(&quot;Task title: &quot;);</span>
+<span class="fc" id="L142">        String title = readNonEmptyLine();</span>
+<span class="fc" id="L143">        System.out.print(&quot;Course ID (empty if none): &quot;);</span>
+<span class="fc" id="L144">        String courseId = sc.nextLine().trim();</span>
+<span class="pc bpc" id="L145" title="2 of 4 branches missed.">        if (!courseId.isEmpty() &amp;&amp; planner.findCourseById(courseId) == null) {</span>
+<span class="nc" id="L146">            System.out.println(&quot;⚠️ Unknown course. Add the course first.&quot;);</span>
+<span class="nc" id="L147">            return;</span>
+        }
+<span class="fc" id="L149">        System.out.print(&quot;Due date (YYYY-MM-DD): &quot;);</span>
+<span class="fc" id="L150">        LocalDate due = readDate();</span>
+        //Rania: here i change readIntMin(0); to readIntMin(1); 
+        //because in my method Log Hours it is not allowed to log 0 hours (will mark complate)
+        //at the same time i need to make the user 
+        //not to Enter an Estimation larger than  10 hours 
+<span class="fc" id="L155">        System.out.print(&quot;Estimated hours (1–10): &quot;);</span>
+<span class="fc" id="L156">        int est = readRange(1, 10);</span>
+<span class="fc" id="L157">        System.out.print(&quot;Priority (1=high .. 5=low): &quot;);</span>
+<span class="fc" id="L158">        int p = clamp(readInt(), 1, 5);</span>
+
+<span class="fc" id="L160">        Task t = new Task(title, courseId, due, est, p);</span>
+<span class="fc" id="L161">        planner.addTask(t);</span>
+<span class="fc" id="L162">        System.out.println(&quot;✅ Added: &quot; + t);</span>
+<span class="fc" id="L163">    }</span>
+
+    private static void listTasks() {
+<span class="fc" id="L166">        List&lt;Task&gt; ts = planner.allTasks();</span>
+<span class="pc bpc" id="L167" title="1 of 2 branches missed.">        if (ts.isEmpty()) {</span>
+<span class="nc" id="L168">            System.out.println(&quot;No tasks.&quot;);</span>
+<span class="nc" id="L169">            return;</span>
+        }
+<span class="fc bfc" id="L171" title="All 2 branches covered.">        for (Task t : ts) {</span>
+<span class="fc" id="L172">            System.out.println(t);</span>
+<span class="fc" id="L173">        }</span>
+<span class="fc" id="L174">    }</span>
+
+    private static void logProgress() {
+<span class="fc" id="L177">        Task t = askTaskById();</span>
+<span class="pc bpc" id="L178" title="1 of 2 branches missed.">        if (t == null) {</span>
+<span class="fc" id="L179">            return;</span>
+        }
+<span class="nc" id="L181">        System.out.print(&quot;Hours to add: &quot;);</span>
+<span class="nc" id="L182">        int h = readInt();</span>
+
+<span class="nc" id="L184">        int before = t.getHoursDone();</span>
+<span class="nc" id="L185">        int result = t.logHours(h);</span>
+
+<span class="nc bnc" id="L187" title="All 2 branches missed.">        if (result &gt; before) {</span>
+<span class="nc" id="L188">            System.out.println(&quot;✅ Updated: &quot; + t);</span>
+        }
+<span class="nc" id="L190">    }</span>
+
+    private static void markCompleted() {
+<span class="fc" id="L193">        Task t = askTaskById();</span>
+<span class="pc bpc" id="L194" title="1 of 2 branches missed.">        if (t == null) {</span>
+<span class="fc" id="L195">            return;</span>
+        }
+<span class="nc" id="L197">        t.complete();</span>
+<span class="nc" id="L198">        System.out.println(&quot;✅ Marked completed: &quot; + t);</span>
+<span class="nc" id="L199">    }</span>
+
+    private static void postponeTask() {
+<span class="fc" id="L202">        Task t = askTaskById();</span>
+<span class="pc bpc" id="L203" title="1 of 2 branches missed.">        if (t == null) {</span>
+<span class="fc" id="L204">            return;</span>
+        }
+<span class="nc" id="L206">        System.out.print(&quot;Days to shift (negative=earlier): &quot;);</span>
+<span class="nc" id="L207">        int d = readInt();</span>
+<span class="nc" id="L208">        t.postponeDays(d);</span>
+<span class="nc" id="L209">        System.out.println(&quot;✅ New due date: &quot; + t.getDueDate());</span>
+<span class="nc" id="L210">    }</span>
+
+    private static void tasksDueSoon() {
+<span class="fc" id="L213">        System.out.print(&quot;Days from today (&gt;=0): &quot;);</span>
+<span class="fc" id="L214">        int d = readIntMin(0);</span>
+<span class="fc" id="L215">        List&lt;Task&gt; soon = planner.tasksDueInDays(d, LocalDate.now());</span>
+<span class="pc bpc" id="L216" title="1 of 2 branches missed.">        if (soon.isEmpty()) {</span>
+<span class="nc" id="L217">            System.out.println(&quot;No tasks due within &quot; + d + &quot; day(s).&quot;);</span>
+        } else {
+<span class="fc" id="L219">            soon.forEach(System.out::println);</span>
+        }
+<span class="fc" id="L221">    }</span>
+
+    
+    private static void detectConflicts() {
+<span class="fc" id="L225">        System.out.print(&quot;Max daily study hours allowed: &quot;);</span>
+<span class="fc" id="L226">        int max = readIntMin(1);</span>
+<span class="fc" id="L227">        List&lt;LocalDate&gt; bad = planner.detectConflicts(LocalDate.now(), max);</span>
+<span class="pc bpc" id="L228" title="1 of 2 branches missed.">        if (bad.isEmpty()) {</span>
+<span class="fc" id="L229">            System.out.println(&quot;✅ No overloaded days.&quot;);</span>
+        } else {
+<span class="nc" id="L231">            System.out.println(&quot;⚠️ Overloaded:&quot;);</span>
+<span class="nc bnc" id="L232" title="All 2 branches missed.">            for (LocalDate d : bad) {</span>
+<span class="nc" id="L233">                System.out.println(&quot;- &quot; + d);</span>
+<span class="nc" id="L234">            }</span>
+        }
+<span class="fc" id="L236">    }</span>
+
+    private static void suggestTodayPlan() {
+<span class="fc" id="L239">        System.out.print(&quot;Max hours to study today: &quot;);</span>
+<span class="fc" id="L240">        int max = readIntMin(1);</span>
+<span class="fc" id="L241">        List&lt;int[]&gt; plan = planner.suggestDailyPlan(LocalDate.now(), max);</span>
+<span class="pc bpc" id="L242" title="1 of 2 branches missed.">        if (plan.isEmpty()) {</span>
+<span class="nc" id="L243">            System.out.println(&quot;Nothing to allocate.&quot;);</span>
+<span class="nc" id="L244">            return;</span>
+        }
+<span class="fc" id="L246">        int total = 0;</span>
+<span class="fc bfc" id="L247" title="All 2 branches covered.">        for (int[] p : plan) {</span>
+<span class="fc" id="L248">            Task t = planner.findTaskById(p[0]);</span>
+<span class="pc bpc" id="L249" title="1 of 2 branches missed.">            System.out.println(&quot;• Task #&quot; + p[0] + &quot; (&quot; + (t == null ? &quot;?&quot; : t.getTitle()) + &quot;): &quot; + p[1] + &quot;h&quot;);</span>
+<span class="fc" id="L250">            total += p[1];</span>
+<span class="fc" id="L251">        }</span>
+<span class="fc" id="L252">        System.out.println(&quot;Total for today: &quot; + total + &quot;h&quot;);</span>
+<span class="fc" id="L253">    }</span>
+
+    
+    private static void recordGrade() {
+<span class="fc" id="L257">        System.out.print(&quot;Course ID: &quot;);</span>
+<span class="fc" id="L258">        String cid = readNonEmptyLine();</span>
+<span class="fc bfc" id="L259" title="All 2 branches covered.">        if (planner.findCourseById(cid) == null) {</span>
+<span class="fc" id="L260">            System.out.println(&quot;⚠️ Unknown course.&quot;);</span>
+<span class="fc" id="L261">            return;</span>
+        }
+<span class="fc" id="L263">        System.out.print(&quot;Score (0..100): &quot;);</span>
+<span class="fc" id="L264">        double s = readDoubleRange(0, 100);</span>
+<span class="fc" id="L265">        System.out.print(&quot;Weight (0..1]: &quot;);</span>
+<span class="fc" id="L266">        double w = readDoubleRangeOpen(0, 1); // custom helper below accepts (0,1]</span>
+<span class="fc" id="L267">        grades.recordGrade(cid, s, w);</span>
+<span class="fc" id="L268">        System.out.println(&quot;✅ Recorded.&quot;);</span>
+<span class="fc" id="L269">    }</span>
+
+    /*
+    // to check only on method not on both main and method
+    private static void recordGrade() {
+    System.out.print(&quot;Course ID: &quot;);
+    String cid = readNonEmptyLine();
+
+    if (planner.findCourseById(cid) == null) {
+        System.out.println(&quot;Unknown course.&quot;);
+        return;
+    }
+
+    System.out.print(&quot;Score: &quot;);
+    double s = readDouble();   // no validation
+
+    System.out.print(&quot;Weight: &quot;);
+    double w = readDouble();   // no validation
+
+    try {
+        grades.recordGrade(cid, s, w);
+        System.out.println(&quot;Recorded.&quot;);
+    } catch (IllegalArgumentException e) {
+        System.out.println(&quot;Error: &quot; + e.getMessage());
+    }
+}
+
+     */
+    private static void showCourseAverage() {
+<span class="fc" id="L298">        System.out.print(&quot;Course ID: &quot;);</span>
+<span class="fc" id="L299">        String cid = readNonEmptyLine();</span>
+<span class="fc" id="L300">        double avg = grades.courseAverage(cid);</span>
+<span class="fc" id="L301">        System.out.printf(&quot;Average for %s: %.2f%n&quot;, cid, avg);</span>
+<span class="fc" id="L302">    }</span>
+
+    private static void showGpaAndNeeded() {
+<span class="fc" id="L305">        double gpa = grades.overallGPA(planner.allCourses());</span>
+<span class="fc" id="L306">        System.out.printf(&quot;🎓 GPA: %.2f%n&quot;, gpa);</span>
+<span class="fc" id="L307">        System.out.print(&quot;Course ID to compute needed score: &quot;);</span>
+<span class="fc" id="L308">        String cid = readNonEmptyLine();</span>
+<span class="fc" id="L309">        System.out.print(&quot;Target average (0..100): &quot;);</span>
+<span class="fc" id="L310">        double target = readDoubleRange(0, 100);</span>
+<span class="fc" id="L311">        System.out.print(&quot;Remaining weight (0..1]: &quot;);</span>
+<span class="fc" id="L312">        double rw = readDoubleRangeOpen(0, 1);</span>
+<span class="fc" id="L313">        double need = grades.neededScoreToReach(cid, target, rw);</span>
+<span class="fc bfc" id="L314" title="All 2 branches covered.">        if (Double.isNaN(need)) {</span>
+<span class="fc" id="L315">            System.out.println(&quot;❌ Impossible or invalid remaining weight.&quot;);</span>
+        } else {
+<span class="fc" id="L317">            System.out.printf(&quot;You need %.2f on the remaining %.2f of the grade.%n&quot;, need, rw);</span>
+        }
+<span class="fc" id="L319">    }</span>
+
+    private static void removeTask() {
+<span class="fc" id="L322">        Task t = askTaskById();</span>
+<span class="pc bpc" id="L323" title="1 of 2 branches missed.">        if (t == null) {</span>
+<span class="fc" id="L324">            return;</span>
+        }
+<span class="nc" id="L326">        boolean ok = planner.removeTaskById(t.getId());</span>
+<span class="nc bnc" id="L327" title="All 2 branches missed.">        System.out.println(ok ? &quot;🗑️ Removed.&quot; : &quot;❌ Not found.&quot;);</span>
+<span class="nc" id="L328">    }</span>
+
+    private static Task askTaskById() {
+<span class="fc" id="L331">        System.out.print(&quot;Task ID: &quot;);</span>
+<span class="fc" id="L332">        int id = readInt();</span>
+<span class="fc" id="L333">        Task t = planner.findTaskById(id);</span>
+<span class="pc bpc" id="L334" title="1 of 2 branches missed.">        if (t == null) {</span>
+<span class="fc" id="L335">            System.out.println(&quot;❌ Task not found.&quot;);</span>
+        }
+<span class="fc" id="L337">        return t;</span>
+    }
+    private static void showUrgencyScore() {
+<span class="fc" id="L340">        List&lt;Task&gt; tasks = planner.allTasks();</span>
+
+<span class="pc bpc" id="L342" title="1 of 2 branches missed.">        if (tasks.isEmpty()) {</span>
+<span class="nc" id="L343">            System.out.println(&quot;No tasks.&quot;);</span>
+<span class="nc" id="L344">            return;</span>
+        }
+
+        // Sort using urgencyScore() — smaller score = more urgent add this 
+<span class="fc" id="L348">        tasks.sort(Comparator.comparingDouble(t -&gt; t.urgencyScore(LocalDate.now())));</span>
+
+<span class="fc" id="L350">        System.out.println(&quot;\n=== Tasks Ordered by Urgency (Most Least) ===&quot;);</span>
+
+<span class="fc bfc" id="L352" title="All 2 branches covered.">        for (Task t : tasks) {</span>
+<span class="fc" id="L353">            double score = t.urgencyScore(LocalDate.now());</span>
+<span class="fc" id="L354">            System.out.printf(&quot;Task #%d | %s | urgency = %s\n&quot;,</span>
+<span class="fc" id="L355">                    t.getId(),</span>
+<span class="pc bpc" id="L356" title="1 of 2 branches missed.">                    t.getTitle(),</span>
+<span class="pc" id="L357">                    score == Double.POSITIVE_INFINITY ? &quot;not important&quot; : String.format(&quot;%.3f&quot;, score)</span>
+            );
+<span class="fc" id="L359">        }</span>
+<span class="fc" id="L360">    }</span>
+    
+    
+   private static void distributeStudyHours() {
+
+    String courseId;
+    while (true) {
+<span class="fc" id="L367">        System.out.print(&quot;Course ID (or press ENTER to skip): &quot;);</span>
+<span class="fc" id="L368">        courseId = sc.nextLine().trim();</span>
+
+<span class="pc bpc" id="L370" title="1 of 2 branches missed.">        if (courseId.isEmpty()) {</span>
+<span class="nc" id="L371">            courseId = null; </span>
+<span class="nc" id="L372">            break;</span>
+        }
+
+<span class="pc bpc" id="L375" title="1 of 2 branches missed.">        if (planner.findCourseById(courseId) != null) {</span>
+<span class="fc" id="L376">            break; // valid course</span>
+        }
+
+<span class="nc" id="L379">        System.out.println(&quot;⚠️ Course not found! Please enter an existing course.&quot;);</span>
+    }
+
+    int hours;
+    while (true) {
+<span class="fc" id="L384">        System.out.print(&quot;Total study hours: &quot;);</span>
+<span class="fc" id="L385">        hours = readInt();</span>
+
+<span class="pc bpc" id="L387" title="1 of 2 branches missed.">        if (hours &lt; 0) {</span>
+<span class="nc" id="L388">            System.out.println(&quot;⚠️ Study hours cannot be negative. Please enter 0 or more.&quot;);</span>
+        } else {
+            break;
+        }
+    }
+    int days;
+    while (true) {
+<span class="fc" id="L395">        System.out.print(&quot;Number of days: &quot;);</span>
+<span class="fc" id="L396">        days = readInt();</span>
+
+<span class="pc bpc" id="L398" title="1 of 2 branches missed.">        if (days == 0) {</span>
+<span class="nc" id="L399">            System.out.println(&quot;⚠️ Days cannot be zero. Please enter a number greater than 0.&quot;);</span>
+        } 
+<span class="pc bpc" id="L401" title="1 of 2 branches missed.">        else if (days &lt; 0) {</span>
+<span class="nc" id="L402">            System.out.println(&quot;⚠️ Days cannot be negative. Please enter a positive number.&quot;);</span>
+        } 
+        else {
+            break; 
+        }
+    }
+
+    
+    try {
+<span class="fc" id="L411">        int[] plan = planner.distributeStudyHours(courseId, hours, days);</span>
+
+<span class="fc" id="L413">        System.out.println(&quot;\nHours Distribution:&quot;);</span>
+<span class="fc bfc" id="L414" title="All 2 branches covered.">        for (int i = 0; i &lt; plan.length; i++) {</span>
+<span class="fc" id="L415">            System.out.println(&quot;Day &quot; + (i + 1) + &quot;: &quot; + plan[i] + &quot; hour(s)&quot;);</span>
+        }
+
+<span class="nc" id="L418">    } catch (IllegalArgumentException e) {</span>
+        
+<span class="fc" id="L420">    }</span>
+<span class="fc" id="L421">}</span>
+   
+   
+    private static void showProcrastinationRisk() {
+<span class="fc" id="L425">        Task t = askTaskById();</span>
+<span class="pc bpc" id="L426" title="1 of 2 branches missed.">        if (t == null) {</span>
+<span class="fc" id="L427">            return;</span>
+        }
+
+<span class="nc" id="L430">        double score = analytics.procrastinationRisk(t, LocalDate.now());</span>
+
+<span class="nc" id="L432">        System.out.printf(&quot;Procrastination Risk for Task #%d (%s): %.3f\n&quot;,</span>
+<span class="nc" id="L433">                t.getId(), t.getTitle(), score);</span>
+<span class="nc" id="L434">    }</span>
+
+    private static void showFocusScore() {
+<span class="fc" id="L437">        Task t = askTaskById();</span>
+<span class="pc bpc" id="L438" title="1 of 2 branches missed.">        if (t == null) {</span>
+<span class="fc" id="L439">            return;</span>
+        }
+
+<span class="nc" id="L442">        double score = analytics.focusScore(t, LocalDate.now());</span>
+
+<span class="nc" id="L444">        System.out.printf(&quot;Focus Score for Task #%d (%s): %.3f\n&quot;,</span>
+<span class="nc" id="L445">                t.getId(), t.getTitle(), score);</span>
+<span class="nc" id="L446">    }</span>
+
+    private static void findFreeStudySlots() {
+<span class="fc" id="L449">        System.out.print(&quot;How many study hours do you need? &quot;);</span>
+<span class="fc" id="L450">        int needed = readIntMin(1);</span>
+
+<span class="fc" id="L452">        System.out.println(&quot;Enter busy hours (8–22). Type -1 to stop:&quot;);</span>
+<span class="fc" id="L453">        Set&lt;Integer&gt; busy = new HashSet&lt;&gt;();</span>
+
+        while (true) {
+<span class="fc" id="L456">            int h = readInt();</span>
+<span class="fc bfc" id="L457" title="All 2 branches covered.">            if (h == -1) {</span>
+<span class="fc" id="L458">                break;</span>
+            }
+
+<span class="pc bpc" id="L461" title="2 of 4 branches missed.">            if (h &lt; 8 || h &gt; 22) {</span>
+<span class="nc" id="L462">                System.out.println(&quot;Hour must be between 8 and 22.&quot;);</span>
+<span class="nc" id="L463">                continue;</span>
+            }
+<span class="fc" id="L465">            busy.add(h);</span>
+<span class="fc" id="L466">        }</span>
+
+<span class="fc" id="L468">        List&lt;Integer&gt; result = scheduler.findFreeSlots(busy, needed);</span>
+
+<span class="pc bpc" id="L470" title="1 of 2 branches missed.">        if (result.isEmpty()) {</span>
+<span class="nc" id="L471">            System.out.println(&quot;No free hours available.&quot;);</span>
+        } else {
+<span class="fc" id="L473">            System.out.println(&quot;Free study slots:&quot;);</span>
+<span class="fc bfc" id="L474" title="All 2 branches covered.">            for (int h : result) {</span>
+<span class="fc" id="L475">                System.out.println(&quot;- &quot; + h + &quot;:00&quot;);</span>
+<span class="fc" id="L476">            }</span>
+        }
+<span class="fc" id="L478">    }</span>
+
+    
+    // ---------- input helpers (robust &amp; clear) ----------
+    private static int clamp(int v, int lo, int hi) {
+<span class="fc" id="L483">        return Math.max(lo, Math.min(hi, v));</span>
+    }
+
+    private static int readInt() {
+<span class="fc bfc" id="L487" title="All 2 branches covered.">        while (!sc.hasNextInt()) {</span>
+<span class="fc" id="L488">            System.out.print(&quot;Enter a valid integer: &quot;);</span>
+<span class="fc" id="L489">            sc.next();</span>
+        }
+<span class="fc" id="L491">        int v = sc.nextInt();</span>
+<span class="fc" id="L492">        sc.nextLine();</span>
+<span class="fc" id="L493">        return v;</span>
+    }
+
+    private static int readIntMin(int min) {
+        while (true) {
+<span class="fc" id="L498">            int v = readInt();</span>
+<span class="pc bpc" id="L499" title="1 of 2 branches missed.">            if (v &gt;= min) {</span>
+<span class="fc" id="L500">                return v;</span>
+            }
+<span class="nc" id="L502">            System.out.print(&quot;Must be &gt;= &quot; + min);</span>
+<span class="nc" id="L503">        }</span>
+    }
+
+    private static double readDouble() {
+<span class="pc bpc" id="L507" title="1 of 2 branches missed.">        while (!sc.hasNextDouble()) {</span>
+<span class="nc" id="L508">            System.out.print(&quot;Enter a valid number: &quot;);</span>
+<span class="nc" id="L509">            sc.next();</span>
+        }
+<span class="fc" id="L511">        double v = sc.nextDouble();</span>
+<span class="fc" id="L512">        sc.nextLine();</span>
+<span class="fc" id="L513">        return v;</span>
+    }
+
+    private static double readDoubleRange(double lo, double hi) {
+        while (true) {
+<span class="fc" id="L518">            double v = readDouble();</span>
+<span class="pc bpc" id="L519" title="2 of 4 branches missed.">            if (v &gt;= lo &amp;&amp; v &lt;= hi) {</span>
+<span class="fc" id="L520">                return v;</span>
+            }
+<span class="nc" id="L522">            System.out.print(&quot;Enter a number in [&quot; + lo + &quot;, &quot; + hi + &quot;]: &quot;);</span>
+<span class="nc" id="L523">        }</span>
+    }
+
+    // (0,1] range
+    private static double readDoubleRangeOpen(double loExclusive, double hiInclusive) {
+        while (true) {
+<span class="fc" id="L529">            double v = readDouble();</span>
+<span class="pc bpc" id="L530" title="2 of 4 branches missed.">            if (v &gt; loExclusive &amp;&amp; v &lt;= hiInclusive) {</span>
+<span class="fc" id="L531">                return v;</span>
+            }
+<span class="nc" id="L533">            System.out.print(&quot;Enter a number in (&quot; + loExclusive + &quot;, &quot; + hiInclusive + &quot;]: &quot;);</span>
+<span class="nc" id="L534">        }</span>
+    }
+
+    private static String readNonEmptyLine() {
+        String s;
+        do {
+<span class="fc" id="L540">            s = sc.nextLine().trim();</span>
+<span class="pc bpc" id="L541" title="1 of 2 branches missed.">            if (s.isEmpty()) {</span>
+<span class="nc" id="L542">                System.out.print(&quot;Please enter a value: &quot;);</span>
+            }
+<span class="pc bpc" id="L544" title="1 of 2 branches missed.">        } while (s.isEmpty());</span>
+<span class="fc" id="L545">        return s;</span>
+    }
+
+    private static LocalDate readDate() {
+        while (true) {
+<span class="fc" id="L550">            String s = sc.nextLine().trim();</span>
+            try {
+<span class="fc" id="L552">                return LocalDate.parse(s);</span>
+<span class="nc" id="L553">            } catch (Exception e) {</span>
+<span class="nc" id="L554">                System.out.print(&quot;Use format YYYY-MM-DD: &quot;);</span>
+            }
+<span class="nc" id="L556">        }</span>
+    }
+
+    //i add this method for estimation hours must be between 1 and 10 included
+    private static int readRange(int min, int max) {
+        while (true) {
+<span class="fc" id="L562">            int v = readInt();</span>
+<span class="pc bpc" id="L563" title="2 of 4 branches missed.">            if (v &gt;= min &amp;&amp; v &lt;= max) {</span>
+<span class="fc" id="L564">                return v;</span>
+            }
+<span class="nc" id="L566">            System.out.print(&quot;Must be between &quot; + min + &quot; and &quot; + max + &quot;. Try again: &quot;);</span>
+<span class="nc" id="L567">        }</span>
+    }
+
+    
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
